@@ -1,8 +1,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-green.svg)](https://modelcontextprotocol.io/)
-[![Docker Build](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/docker-publish.yml)
-[![Docker Hub](https://img.shields.io/docker/pulls/martoc/mcp-karpenter-documentation)](https://hub.docker.com/r/martoc/mcp-karpenter-documentation)
+[![Build and Publish](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/main.yml/badge.svg)](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/main.yml)
+[![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-martoc%2Fmcp--karpenter--documentation-blue)](https://github.com/martoc/mcp-karpenter-documentation/pkgs/container/mcp-karpenter-documentation)
 
 # MCP Karpenter Documentation Server
 
@@ -21,8 +21,8 @@ An MCP (Model Context Protocol) server that provides search and retrieval tools 
 ### Using Docker (Recommended)
 
 ```bash
-# Pull from Docker Hub (easiest)
-docker pull martoc/mcp-karpenter-documentation:latest
+# Pull from the GitHub Container Registry (easiest)
+docker pull ghcr.io/martoc/mcp-karpenter-documentation:latest
 
 # Or build locally (includes pre-indexed documentation)
 make docker-build
@@ -55,7 +55,7 @@ Add to your `.mcp.json` or global settings:
   "mcpServers": {
     "karpenter-documentation": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "martoc/mcp-karpenter-documentation:latest"]
+      "args": ["run", "-i", "--rm", "ghcr.io/martoc/mcp-karpenter-documentation:latest"]
     }
   }
 }
@@ -68,7 +68,7 @@ For a locally built Docker image:
   "mcpServers": {
     "karpenter-documentation": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "martoc/mcp-karpenter-documentation"]
+      "args": ["run", "-i", "--rm", "ghcr.io/martoc/mcp-karpenter-documentation"]
     }
   }
 }
@@ -137,15 +137,15 @@ make format       # Format code
 make lint         # Run linter
 make typecheck    # Run type checker
 make docker-build # Build Docker image
-make docker-tag   # Tag for Docker Hub
-make docker-push  # Push to Docker Hub
+make docker-tag   # Tag for the GitHub Container Registry
+make docker-push  # Push to the GitHub Container Registry
 ```
 
-## Docker Hub
+## Container Image
 
 The official Docker image is available at:
-- `martoc/mcp-karpenter-documentation:latest` - Latest stable release
-- `martoc/mcp-karpenter-documentation:v0.1.0` - Specific version
+- `ghcr.io/martoc/mcp-karpenter-documentation:latest` - Latest stable release
+- `ghcr.io/martoc/mcp-karpenter-documentation:v0.1.0` - Specific version
 
 The image includes pre-indexed Karpenter documentation (~181 documents) and is ready to use immediately.
 

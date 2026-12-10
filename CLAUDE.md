@@ -247,7 +247,7 @@ The Dockerfile:
 make docker-run
 ```
 
-### Publishing to Docker Hub
+### Publishing to the GitHub Container Registry
 
 ```bash
 # Build and tag
@@ -258,7 +258,7 @@ make docker-tag
 make docker-push
 ```
 
-The image is published as `martoc/mcp-karpenter-documentation` on Docker Hub with both `latest` and version-specific tags.
+The image is published as `ghcr.io/martoc/mcp-karpenter-documentation` on the GitHub Container Registry with both `latest` and version-specific tags.
 
 ## Git Workflow
 
