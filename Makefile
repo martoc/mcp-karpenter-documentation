@@ -69,7 +69,7 @@ run: ## Run the MCP server
 	$(PYTHON) -m mcp_karpenter_documentation.server
 
 DOCKER_IMAGE := mcp-karpenter-documentation
-DOCKER_REGISTRY := martoc
+DOCKER_REGISTRY := ghcr.io/martoc
 DOCKER_TAG := latest
 
 .PHONY: docker-build

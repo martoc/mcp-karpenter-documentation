@@ -20,88 +20,54 @@ Runs on every push and pull request to `main`:
   - Builds the Docker image
   - Tests the Docker image
 
-### Docker Publish (`docker-publish.yml`)
+### Build and Publish (`main.yml`)
 
-Publishes Docker images to Docker Hub:
+Publishes the container image to the GitHub Container Registry through the
+reusable `martoc/workflow-container-image` workflow (`github.yml`):
 
 - **Triggers**:
-  - Push to `main` branch → `latest` tag
-  - Version tags (`v*`) → version-specific tags
-  - GitHub releases → version-specific tags
+  - Push to `main` branch → a new semantic version tag, a GitHub release and the `latest` tag
 
 - **Multi-platform builds**:
   - `linux/amd64`
   - `linux/arm64`
 
 - **Image tags**:
-  - `martoc/mcp-karpenter-documentation:latest`
-  - `martoc/mcp-karpenter-documentation:v0.1.0`
-  - `martoc/mcp-karpenter-documentation:0.1`
-  - `martoc/mcp-karpenter-documentation:0`
+  - `ghcr.io/martoc/mcp-karpenter-documentation:latest`
+  - `ghcr.io/martoc/mcp-karpenter-documentation:<version>`
 
 ## Required Secrets
 
-Configure these secrets in your GitHub repository settings:
+None. The workflow logs in to `ghcr.io` with the workflow's `GITHUB_TOKEN`, so the
+job only needs the `packages: write` permission.
 
-- `DOCKER_USERNAME` - Docker Hub username
-- `DOCKER_PASSWORD` - Docker Hub access token (not password)
-
-### Setting up Docker Hub Access Token
-
-1. Go to https://hub.docker.com/settings/security
-2. Click "New Access Token"
-3. Give it a descriptive name (e.g., "github-actions-mcp-karpenter")
-4. Select permissions: Read & Write
-5. Generate token
-6. Copy the token and add it to GitHub Secrets as `DOCKER_PASSWORD`
-
-### Adding Secrets to GitHub
-
-1. Go to repository Settings → Secrets and variables → Actions
-2. Click "New repository secret"
-3. Add `DOCKER_USERNAME` with your Docker Hub username
-4. Add `DOCKER_PASSWORD` with your Docker Hub access token
-
-## Manual Docker Publishing
+## Manual Publishing
 
 To manually build and publish:
 
 ```bash
+# Log in to the GitHub Container Registry
+echo "${GITHUB_TOKEN}" | docker login ghcr.io --username <github-user> --password-stdin
+
 # Build
 make docker-build
 
 # Tag
 make docker-tag
 
-# Push (requires Docker Hub login)
-make docker-push
-```
-
-Or using Docker commands directly:
-
-```bash
-# Build
-docker build -t mcp-karpenter-documentation .
-
-# Tag
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:latest
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:v0.1.0
-
 # Push
-docker push martoc/mcp-karpenter-documentation:latest
-docker push martoc/mcp-karpenter-documentation:v0.1.0
+make docker-push
 ```
 
 ## Image Registry
 
-Images are published to Docker Hub:
-- Repository: https://hub.docker.com/r/martoc/mcp-karpenter-documentation
-- Tags: https://hub.docker.com/r/martoc/mcp-karpenter-documentation/tags
+Images are published to the GitHub Container Registry:
+- Package: https://github.com/martoc/mcp-karpenter-documentation/pkgs/container/mcp-karpenter-documentation
 
 ## Badge
 
-Add this badge to your README to show the latest Docker build status:
+Add this badge to your README to show the latest build status:
 
 ```markdown
-[![Docker Build](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/docker-publish.yml)
+[![Build and Publish](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/main.yml/badge.svg)](https://github.com/martoc/mcp-karpenter-documentation/actions/workflows/main.yml)
 ```

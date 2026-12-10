@@ -168,9 +168,9 @@ uv run karpenter-docs-index stats
 # Build the image
 make docker-build
 
-# Tag for Docker Hub (optional)
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:latest
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:v0.1.0
+# Tag for the GitHub Container Registry (optional)
+docker tag mcp-karpenter-documentation ghcr.io/martoc/mcp-karpenter-documentation:latest
+docker tag mcp-karpenter-documentation ghcr.io/martoc/mcp-karpenter-documentation:v0.1.0
 ```
 
 The Docker build process:
@@ -188,23 +188,23 @@ make docker-run
 # As an MCP server (locally built)
 docker run -i --rm mcp-karpenter-documentation
 
-# As an MCP server (from Docker Hub)
-docker run -i --rm martoc/mcp-karpenter-documentation:latest
+# As an MCP server (from the GitHub Container Registry)
+docker run -i --rm ghcr.io/martoc/mcp-karpenter-documentation:latest
 ```
 
-### Publishing to Docker Hub
+### Publishing to the GitHub Container Registry
 
 ```bash
 # Build the image
 make docker-build
 
 # Tag the image
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:latest
-docker tag mcp-karpenter-documentation martoc/mcp-karpenter-documentation:v0.1.0
+docker tag mcp-karpenter-documentation ghcr.io/martoc/mcp-karpenter-documentation:latest
+docker tag mcp-karpenter-documentation ghcr.io/martoc/mcp-karpenter-documentation:v0.1.0
 
-# Push to Docker Hub
-docker push martoc/mcp-karpenter-documentation:latest
-docker push martoc/mcp-karpenter-documentation:v0.1.0
+# Push to the GitHub Container Registry
+docker push ghcr.io/martoc/mcp-karpenter-documentation:latest
+docker push ghcr.io/martoc/mcp-karpenter-documentation:v0.1.0
 ```
 
 ## Development
